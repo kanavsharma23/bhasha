@@ -1,0 +1,30 @@
+# OPTIONAL: better Hindi translation quality via IndicTrans2.
+#
+#   pip install -r requirements-indictrans2.txt
+#   then set MT_BACKEND=indictrans2 in .env
+#
+# ---------------------------------------------------------------------------
+# WINDOWS USERS READ THIS FIRST
+# ---------------------------------------------------------------------------
+# IndicTransToolkit publishes wheels for Linux (manylinux, musllinux) and macOS
+# arm64 only. There is NO Windows wheel and no older pure-Python release, so on
+# Windows pip downloads the source archive and tries to compile a Cython
+# extension. That fails with:
+#
+#   error: Microsoft Visual C++ 14.0 or greater is required
+#
+# To use IndicTrans2 on Windows you must install Microsoft C++ Build Tools:
+#   https://visualstudio.microsoft.com/visual-cpp-build-tools/
+#   Pick the "Desktop development with C++" workload. It is a large download
+#   (several GB) and takes a while.
+#
+# This is why IndicTrans2 is NOT in requirements.txt. Having it there meant a
+# single compiler failure aborted the entire install and left you with nothing.
+#
+# You do not need any of this. MT_BACKEND=opus uses Helsinki-NLP Marian models,
+# installs from a wheel everywhere, and translates hi<->en perfectly usably -
+# it is just weaker on heavily code-mixed input. Measure the difference on your
+# own clips with eval/run_eval.py before deciding the compiler is worth it.
+# ---------------------------------------------------------------------------
+
+IndicTransToolkit>=1.0.3

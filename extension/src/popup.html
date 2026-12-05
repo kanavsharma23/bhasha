@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>BhashaCaptions</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>BhashaCaptions</h1>
+      <span id="backend-pill" class="pill checking">checking backend&hellip;</span>
+    </header>
+
+    <main>
+      <label class="field">
+        <span class="label">They are speaking</span>
+        <select id="source">
+          <option value="auto">Auto-detect</option>
+          <option value="hinglish">Hinglish (Hindi + English mixed)</option>
+          <option value="hi">Hindi</option>
+          <option value="en">English</option>
+        </select>
+        <span class="hint" id="source-hint"></span>
+      </label>
+
+      <label class="field">
+        <span class="label">Show captions in</span>
+        <select id="target">
+          <option value="en">English</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="label">Names &amp; jargon in this meeting</span>
+        <textarea id="hotwords" rows="2" spellcheck="false"
+                  placeholder="ESP32, rosbridge, Aayush, Thapar"></textarea>
+        <span class="hint">Comma separated. Recognition errors cluster on proper
+          nouns, so this is the single most useful thing you can tell it.</span>
+      </label>
+
+      <button id="toggle" class="primary">Start captions</button>
+      <p id="status" class="status"></p>
+
+      <details id="advanced">
+        <summary>Display &amp; connection</summary>
+
+        <label class="row">
+          <input type="checkbox" id="show-original" />
+          <span>Show the original transcript above the translation</span>
+        </label>
+
+        <label class="field">
+          <span class="label">Caption text size <output id="font-size-out"></output></span>
+          <input type="range" id="font-size" min="12" max="34" step="2" />
+        </label>
+
+        <label class="field">
+          <span class="label">Lines kept on screen <output id="max-lines-out"></output></span>
+          <input type="range" id="max-lines" min="1" max="8" step="1" />
+        </label>
+
+        <label class="field">
+          <span class="label">Backend address</span>
+          <input type="text" id="backend-url" spellcheck="false" />
+          <span class="hint">Change this only if you edited HOST or PORT in <code>.env</code>.</span>
+        </label>
+
+        <div id="backend-detail" class="detail"></div>
+      </details>
+    </main>
+  </body>
+  <script src="popup.js"></script>
+</html>

@@ -1,0 +1,18 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local config and output
+backend/.env
+backend/transcripts/
+backend/eval_results.*
+backend/clips/
+
+# node (extension tests only)
+extension/node_modules/
+package-lock.json
+
+# model caches
+.cache/

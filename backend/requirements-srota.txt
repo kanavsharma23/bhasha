@@ -1,0 +1,10 @@
+# Only needed for ASR_BACKEND=srota.
+#
+# Srota is a Hinglish-specialised fine-tune of Qwen3-ASR-0.6B that natively
+# writes Hindi in Devanagari and English in Latin - the exact format this
+# pipeline's translation router wants. Its card recommends segments of 30 s or
+# less and publishes no streaming support, so it is best used for offline
+# scoring in eval/run_eval.py rather than as the live recognizer.
+#
+#   pip install -r requirements-srota.txt
+qwen-asr==0.0.6

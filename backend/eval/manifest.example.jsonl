@@ -1,0 +1,20 @@
+# One JSON object per line. Lines starting with # and blank lines are ignored.
+# Paths are relative to this manifest file.
+#
+#   audio        required. 16-bit PCM WAV. Other rates/channels are converted.
+#   text         required. What was actually said, in your chosen convention.
+#   translation  optional. Supply it and the MT stage is scored too (chrF).
+#   target       "en" or "hi". Default "en".
+#   source       "hinglish" | "hi" | "en" | "auto". Default "hinglish".
+#   id           optional label for the report. Defaults to the filename stem.
+#
+# On writing references for code-mixed speech: pick ONE convention and hold it
+# across every clip. The usual choice is Hindi in Devanagari and English words
+# left in Latin, because that is what the models here natively produce. Then
+# read WER and WER-SA together - a large gap between them means the model heard
+# correctly but wrote in a different convention than you did, which is a
+# labelling issue rather than a model weakness.
+
+{"id": "001", "audio": "clips/001.wav", "text": "कल का deadline slip हो गया है", "translation": "yesterday's deadline slipped", "target": "en", "source": "hinglish"}
+{"id": "002", "audio": "clips/002.wav", "text": "मीटिंग कल सुबह दस बजे है", "translation": "the meeting is at ten tomorrow morning", "target": "en", "source": "hinglish"}
+{"id": "003", "audio": "clips/003.wav", "text": "can you share your screen please", "translation": "क्या आप अपनी स्क्रीन शेयर कर सकते हैं", "target": "hi", "source": "en"}

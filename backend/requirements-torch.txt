@@ -1,0 +1,13 @@
+# Install torch FIRST and separately, matching your CUDA version, because the
+# default PyPI wheel is CPU-only and will silently give you a pipeline that
+# runs slower than real time.
+#
+#   NVIDIA GPU (CUDA 12.x):
+#     pip install torch --index-url https://download.pytorch.org/whl/cu124
+#
+#   CPU only (works, but not real-time with large models - set ASR_MODEL=small):
+#     pip install torch --index-url https://download.pytorch.org/whl/cpu
+#
+#   Apple Silicon:
+#     pip install torch
+torch>=2.2
